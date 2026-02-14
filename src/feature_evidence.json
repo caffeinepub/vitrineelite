@@ -1,0 +1,249 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-public-mobile-first-link-in-bio-storefront-page-that-displays-a-profile-header-avatar-logo-display-name-short-bio-and-a-list-of-product-buttons-that-open-the-product-link",
+      "featureTitle": "Create a public, mobile-first “Link in Bio” storefront page that displays a profile header (avatar/logo, display name, short bio) and a list of product buttons that open the product link.",
+      "files": [
+        "frontend/src/components/storefront/ProductCard.tsx",
+        "frontend/src/components/storefront/ProfileHeader.tsx",
+        "frontend/src/pages/StorefrontPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-profile-slug-url-for-the-storefront-e-g-yuri-so-each-owner-can-share-a-short-link-to-their-storefront",
+      "featureTitle": "Implement a profile “slug” URL for the storefront (e.g., /yuri) so each owner can share a short link to their storefront.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/common/NotFoundState.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-authenticated-admin-panel-where-the-owner-can-manage-profile-settings-avatar-logo-display-name-bio-slug-and-manage-products",
+      "featureTitle": "Add an authenticated Admin Panel where the owner can manage profile settings (avatar/logo, display name, bio, slug) and manage products.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/ProductsManager.tsx",
+        "frontend/src/components/admin/ProfileSettingsForm.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/pages/admin/AdminLayout.tsx",
+        "frontend/src/pages/admin/AdminPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-product-crud-with-the-following-fields-name-required-kiwify-product-link-required-url-image-either-upload-or-external-url-optional-price-and-an-optional-tag-label-e-g-best-seller-new-promotion",
+      "featureTitle": "Implement product CRUD with the following fields: name (required), Kiwify product link (required URL), image (either upload or external URL), optional price, and an optional tag label (e.g., “Best seller”, “New”, “Promotion”).",
+      "files": [
+        "frontend/src/components/admin/ProductFormDialog.tsx",
+        "frontend/src/components/admin/ProductsManager.tsx",
+        "frontend/src/utils/validation.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-enable-drag-and-drop-ordering-of-products-in-the-admin-panel-and-persist-the-chosen-order-for-the-public-storefront",
+      "featureTitle": "Enable drag-and-drop ordering of products in the Admin Panel and persist the chosen order for the public storefront.",
+      "files": [
+        "frontend/src/components/admin/ProductsManager.tsx",
+        "frontend/src/components/admin/ProductsReorderList.tsx",
+        "frontend/src/pages/StorefrontPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-track-and-display-simple-click-statistics-per-product-click-counts-and-total-profile-clicks",
+      "featureTitle": "Track and display simple click statistics: per-product click counts and total profile clicks.",
+      "files": [
+        "frontend/src/components/admin/StatsPanel.tsx",
+        "frontend/src/pages/StorefrontPage.tsx",
+        "frontend/src/pages/admin/AdminLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-professional-extra-actions-on-the-storefront-whatsapp-contact-button-instagram-button-youtube-button-and-a-share-action-for-the-storefront-link",
+      "featureTitle": "Add professional “extra” actions on the storefront: WhatsApp contact button, Instagram button, YouTube button, and a Share action for the storefront link.",
+      "files": [
+        "frontend/src/components/admin/ProfileSettingsForm.tsx",
+        "frontend/src/components/storefront/ExtraActions.tsx",
+        "frontend/src/pages/StorefrontPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-display-a-qr-code-for-the-storefront-url-on-the-public-page-and-or-via-a-dedicated-qr-code-modal",
+      "featureTitle": "Generate and display a QR code for the storefront URL on the public page and/or via a dedicated “QR Code” modal.",
+      "files": [
+        "frontend/src/components/storefront/ExtraActions.tsx",
+        "frontend/src/components/storefront/QrCodeModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-premium-minimalist-visual-system-with-a-dark-neon-theme-as-default-and-include-an-optional-light-mode-toggle-use-large-high-contrast-conversion-focused-buttons-and-a-simple-fast-ui",
+      "featureTitle": "Apply a premium, minimalist visual system with a dark + neon theme as default, and include an optional light mode toggle. Use large, high-contrast conversion-focused buttons and a simple, fast UI.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/storefront/ProductCard.tsx",
+        "frontend/src/components/theme/ThemeToggle.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-sensible-onboarding-empty-states-and-seeded-demo-data-for-first-time-use-only-for-the-logged-in-owner-so-the-app-feels-ready-to-sell-immediately",
+      "featureTitle": "Provide sensible onboarding/empty states and seeded demo data for first-time use (only for the logged-in owner) so the app feels “ready to sell” immediately.",
+      "files": [
+        "frontend/src/components/admin/OwnerOnboardingCard.tsx",
+        "frontend/src/pages/StorefrontPage.tsx",
+        "frontend/src/pages/admin/AdminPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-if-custom-images-are-generated-for-the-theme-background-placeholder-avatar-placeholder-product-add-them-as-static-assets-under-frontend-public-assets-generated-and-render-them-in-the-ui",
+      "featureTitle": "If custom images are generated for the theme (background/placeholder avatar/placeholder product), add them as static assets under frontend/public/assets/generated and render them in the UI.",
+      "files": [
+        "frontend/src/components/storefront/ProductCard.tsx",
+        "frontend/src/components/storefront/ProfileHeader.tsx",
+        "frontend/src/pages/StorefrontPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

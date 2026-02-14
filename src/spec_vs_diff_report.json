@@ -1,0 +1,113 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T14:29:35.290Z",
+  "summary": "The diff adds a TanStack Router app with public slug storefront routing, an admin UI for profile/product management, click stats UI, theme toggle, extra social/share actions, and a Motoko backend actor with profile/product/click fields and access-control mixins. However, several acceptance criteria are not evidenced (notably true drag-and-drop ordering, anti-spam debounce for profile visits, stable storage across upgrades, and required generated image assets). There are also unrequested additions like a separate 'UserProfile' onboarding flow and secret-token based access-control initialization.",
+  "missing_requirements": [
+    {
+      "id": "REQ-5",
+      "requirement": "Enable drag-and-drop ordering of products in the Admin Panel and persist the chosen order for the public storefront.",
+      "reason": "The admin reorder UI shown uses move up/down buttons (ChevronUp/ChevronDown) rather than drag-and-drop interactions; no drag-and-drop library/handlers are evidenced in the diff summary.",
+      "evidence": [
+        "frontend/src/components/admin/ProductsReorderList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Visiting the storefront increments total profile clicks with a basic anti-spam guard such as per-session debounce.",
+      "reason": "Product click increment is evidenced, and stats display reads totalClicks, but no storefront-visit increment logic or per-session debounce mechanism is shown in the diff summary (StorefrontPage is added but not included here).",
+      "evidence": [
+        "frontend/src/components/storefront/ProductCard.tsx",
+        "frontend/src/components/admin/StatsPanel.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "All data persists across canister upgrades using stable storage patterns (no external DB).",
+      "reason": "The backend shows in-memory Maps/vars (profilesBySlug, profilesByOwner, nextProductId) but the diff summary does not evidence stable variables or preupgrade/postupgrade hooks to persist state across upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Add the required generated images as static assets under frontend/public/assets/generated and reference them in the UI.",
+      "reason": "UI references placeholder image paths, but the diff summary does not show the actual image files added under frontend/public/assets/generated (and some files are omitted/truncated, so presence cannot be confirmed).",
+      "evidence": [
+        "frontend/src/components/storefront/ProfileHeader.tsx",
+        "frontend/src/components/storefront/ProductCard.tsx",
+        "frontend/src/components/admin/ProductsReorderList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Generate and display a QR code for the storefront URL client-side.",
+      "reason": "A modal exists, but it explicitly implements a 'visual placeholder' pattern and notes that real QR codes are complex and would need a proper library, which does not meet the requirement to generate an actual QR code for the canonical URL.",
+      "evidence": [
+        "frontend/src/components/storefront/QrCodeModal.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced a separate authenticated 'UserProfile' concept with save/get methods and a 'UserProfileSetup' onboarding UI unrelated to the requested storefront Profile (displayName/bio/slug/products).",
+      "reason": "The BuildRequest only specifies managing the storefront profile (avatar/logo, display name, bio, slug) and products; no separate 'UserProfile' entity or onboarding step was requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/UserProfileSetup.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "description": "Secret-parameter based admin/access-control initialization via a URL parameter ('caffeineAdminToken') and an internal actor method '_initializeAccessControlWithSecret'.",
+      "reason": "The BuildRequest specifies Internet Identity for admin access, but does not request or describe a secret token passed via URL parameters to initialize authorization.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Implemented product ordering via up/down controls rather than drag-and-drop, plus a visible grip icon suggesting drag without actual DnD.",
+      "reason": "The requested feature is drag-and-drop ordering; implementing non-DnD reordering controls is an unrequested alternative behavior.",
+      "evidence": [
+        "frontend/src/components/admin/ProductsReorderList.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/OwnerOnboardingCard.tsx",
+    "frontend/src/components/admin/ProductFormDialog.tsx",
+    "frontend/src/components/admin/ProductsManager.tsx",
+    "frontend/src/components/admin/ProductsReorderList.tsx",
+    "frontend/src/components/admin/ProfileSettingsForm.tsx",
+    "frontend/src/components/admin/StatsPanel.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/UserProfileSetup.tsx",
+    "frontend/src/components/common/NotFoundState.tsx",
+    "frontend/src/components/storefront/ExtraActions.tsx",
+    "frontend/src/components/storefront/ProductCard.tsx",
+    "frontend/src/components/storefront/ProfileHeader.tsx",
+    "frontend/src/components/storefront/QrCodeModal.tsx",
+    "frontend/src/components/theme/ThemeToggle.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/NotFoundPage.tsx",
+    "frontend/src/pages/StorefrontPage.tsx",
+    "frontend/src/pages/admin/AdminLayout.tsx",
+    "frontend/src/pages/admin/AdminPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/src/utils/validation.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

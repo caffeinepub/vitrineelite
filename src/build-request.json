@@ -1,0 +1,267 @@
+{
+  "kind": "build_request",
+  "title": "Kiwify Link-in-Bio Product Showcase with Admin, Ordering, and Click Stats",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a public, mobile-first “Link in Bio” storefront page that displays a profile header (avatar/logo, display name, short bio) and a list of product buttons that open the product link.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "✅ Página inicial (Vitrine de Links)\nFoto do perfil (logo ou foto)\nNome do perfil\nBio curta ...\nLista de produtos com botões"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting a public profile storefront route renders avatar/logo, name, bio, and product list in a clean, responsive layout",
+        "Each product renders at minimum: name + prominent call-to-action button that opens the product URL in a new tab",
+        "If a product has an image, tag, or price, those fields are displayed consistently"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a profile “slug” URL for the storefront (e.g., /yuri) so each owner can share a short link to their storefront.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Página com domínio tipo:\nmeusprodutos.com/yuri"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A storefront is accessible via a slug-based route (e.g., /:slug)",
+        "The backend stores and serves profile data keyed by slug",
+        "If a slug does not exist, the UI shows a friendly “Profile not found” state"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add an authenticated Admin Panel where the owner can manage profile settings (avatar/logo, display name, bio, slug) and manage products.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Painel Admin para gerenciar produtos",
+          "O app deve permitir que o usuário (dono) adicione, edite e remova links..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin routes are protected behind Internet Identity login",
+        "Admin panel includes a profile settings section with save/update actions",
+        "Admin panel includes a products section listing all products with edit/delete controls"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement product CRUD with the following fields: name (required), Kiwify product link (required URL), image (either upload or external URL), optional price, and an optional tag label (e.g., “Best seller”, “New”, “Promotion”).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "✅ Adicionar Produto\nNome do produto\nLink do produto (Kiwify)\nImagem do produto (upload ou link)\nPreço (opcional)\nTag tipo: “🔥 Mais vendido”, “Novo”, “Promoção”",
+          "✅ Editar / Remover Produtos\nBotão de editar e apagar em cada produto"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can create a product and it appears on the public storefront immediately after saving",
+        "Admin can edit a product and changes persist after refresh",
+        "Admin can delete a product and it no longer appears on the storefront",
+        "Product form validates required fields and rejects invalid URLs",
+        "Image supports either (a) pasting an image URL or (b) uploading an image and saving it with the product"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Enable drag-and-drop ordering of products in the Admin Panel and persist the chosen order for the public storefront.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "✅ Organizar Produtos\nArrastar pra cima e pra baixo pra ordenar"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can reorder products via drag-and-drop in the products list",
+        "The new order persists after page refresh",
+        "Public storefront displays products in the persisted order"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Track and display simple click statistics: per-product click counts and total profile clicks.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "✅ Estatísticas simples\nQuantidade de cliques por produto\nTotal de cliques no perfil"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a product button increments that product’s click count",
+        "Visiting the storefront increments total profile clicks (with a basic anti-spam guard such as per-session debounce)",
+        "Admin panel shows total profile clicks and per-product clicks"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add professional “extra” actions on the storefront: WhatsApp contact button, Instagram button, YouTube button, and a Share action for the storefront link.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Link do WhatsApp automático (“Falar comigo”)\nBotão do Instagram/YouTube\nCompartilhar página"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile settings allow configuring WhatsApp (phone number or wa.me link) and optional Instagram/YouTube URLs",
+        "Storefront renders these as prominent icon/buttons when configured",
+        "Share action uses the Web Share API when available and falls back to copying the storefront URL to clipboard with a visible confirmation"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate and display a QR code for the storefront URL on the public page and/or via a dedicated “QR Code” modal.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "QR Code da vitrine"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A QR code is generated client-side for the canonical storefront URL",
+        "Users can open the QR code view and copy/download it (at minimum: right-click/save works, or provide a download button)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Apply a premium, minimalist visual system with a dark + neon theme as default, and include an optional light mode toggle. Use large, high-contrast conversion-focused buttons and a simple, fast UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Estilo premium e minimalista",
+          "Tema dark e neon (opcional: modo claro também)",
+          "Botões grandes e chamativos",
+          "Interface simples, fácil e rápida",
+          "UI moderna\nAlta conversão\nFoco total em cliques e vendas"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Default theme is dark with neon accents; typography and spacing feel premium/minimal",
+        "A light mode toggle is available (and persists locally)",
+        "Primary product CTAs are visually dominant and accessible (contrast + focus states)",
+        "Layout is fully responsive and optimized for mobile viewport first"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Provide sensible onboarding/empty states and seeded demo data for first-time use (only for the logged-in owner) so the app feels “ready to sell” immediately.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "O app precisa parecer um aplicativo real e pronto para vender"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If an owner has no profile/products, Admin shows clear empty-state prompts and a one-click option to create sample products",
+        "Public storefront shows a clean empty state when there are no products (without exposing admin controls)"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement backend data models and persistence in a single Motoko actor for: profiles (by owner principal and by slug), products (with ordering), and click metrics (profile and per-product).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "O app deve permitir que o usuário (dono) adicione, edite e remova links...",
+          "Quantidade de cliques por produto\nTotal de cliques no perfil",
+          "Arrastar ... pra ordenar",
+          "Página ... /yuri"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query/update methods needed by the storefront and admin (get by slug, get by owner, upsert profile, CRUD products, reorder, increment clicks, read stats)",
+        "All data persists across canister upgrades using stable storage patterns (no external DB)",
+        "Slug uniqueness is enforced (cannot set a slug already used by another owner)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add basic security/authorization rules: only the logged-in owner can modify their profile/products; public users can only read storefront data and trigger click increments.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "O app deve permitir que o usuário (dono) adicione, edite e remova links..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthorized calls to admin update methods are rejected",
+        "Public read methods do not expose private owner-only fields (if any)",
+        "Click increment methods accept public callers but only affect the targeted profile/product"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "If custom images are generated for the theme (background/placeholder avatar/placeholder product), add them as static assets under frontend/public/assets/generated and render them in the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend (not served via backend)",
+        "If a user has not uploaded an avatar or product image, the UI falls back to the generated placeholders gracefully"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not use React Native, Flutter, Firebase, or Supabase; implement with the provided React + TypeScript frontend and Motoko backend.",
+    "Backend must remain a single Motoko actor (no multi-canister/microservices).",
+    "Do not edit files under frontend/src/components/ui or other immutable paths; compose existing UI components instead.",
+    "Use English for all user-facing UI text in the app."
+  ],
+  "nonGoals": [
+    "Native mobile app builds (iOS/Android).",
+    "Custom domain purchasing/management; only implement slug-based routing within the app.",
+    "Real-time updates via WebSockets or push notifications.",
+    "Third-party social login (only Internet Identity for admin access)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract dark neon gradient background with subtle glow and grain (storefront-bg.dim_1920x1080.png)",
+      "Minimal premium placeholder avatar silhouette in neon outline on dark background (placeholder-avatar.dim_512x512.png)",
+      "Minimal premium placeholder product image with neon frame and subtle pattern (placeholder-product.dim_800x800.png)"
+    ],
+    "edits": []
+  }
+}

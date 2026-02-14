@@ -1,0 +1,333 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Kiwify Link-in-Bio Storefront (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a public, mobile-first storefront view showing profile header and product CTA buttons.",
+      "acceptanceCriteria": [
+        "Visiting a public profile storefront route renders avatar/logo, name, bio, and product list in a clean, responsive layout",
+        "Each product renders at minimum: name + prominent call-to-action button that opens the product URL in a new tab",
+        "If a product has an image, tag, or price, those fields are displayed consistently"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StorefrontPage.tsx",
+          "operation": "create",
+          "description": "Create the public Storefront page: render avatar/logo, display name, bio, product list, and product CTA buttons that open product.url in a new tab; consume backend getStorefront(slug) via react-query; include consistent rendering of optional image/tag/price using composed shadcn-ui components (e.g., Card/Button/Badge). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/storefront/ProductCard.tsx",
+          "operation": "create",
+          "description": "Add a reusable ProductCard component to display product image (if present), tag, name, optional price, and primary CTA button styling optimized for mobile. Compose shadcn-ui primitives only; do not modify ui components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/storefront/ProfileHeader.tsx",
+          "operation": "create",
+          "description": "Add a ProfileHeader component for avatar/logo, display name, bio; support fallback avatar image (wired in REQ-13). Compose shadcn-ui primitives only. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add slug-based routing for storefront pages and a friendly not-found state.",
+      "acceptanceCriteria": [
+        "A storefront is accessible via a slug-based route (e.g., /:slug)",
+        "The backend stores and serves profile data keyed by slug",
+        "If a slug does not exist, the UI shows a friendly “Profile not found” state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app routing shell with a slug-based storefront route (/:slug) that renders StorefrontPage, and include a friendly 'Profile not found' UI when getStorefront(slug) fails (trap/exception) or returns missing state. Wire navigation to Admin routes created in REQ-3. Compose shadcn-ui layout primitives where helpful. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/common/NotFoundState.tsx",
+          "operation": "create",
+          "description": "Create a reusable friendly empty/not-found state component used when a slug is missing or data load fails, with English UI text and mobile-first layout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create an authenticated Admin Panel with Internet Identity protection for profile and product management.",
+      "acceptanceCriteria": [
+        "Admin routes are protected behind Internet Identity login",
+        "Admin panel includes a profile settings section with save/update actions",
+        "Admin panel includes a products section listing all products with edit/delete controls"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/admin/AdminLayout.tsx",
+          "operation": "create",
+          "description": "Create Admin layout with header (app name + logout/login) and tabs/sections for Profile Settings, Products, and Stats. Use the selected 'authorization' component patterns via existing useInternetIdentity/useActor hooks (Internet Identity) to gate access. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminPage.tsx",
+          "operation": "create",
+          "description": "Create AdminPage that checks authentication (useInternetIdentity) and role/authorization (actor.getCallerUserRole/isCallerAdmin) to protect admin content; show AccessDeniedScreen-style UI when unauthorized; provide login CTA when logged out. Use the selected 'authorization' component guidance for clearing cached data on logout (react-query queryClient.clear). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/ProfileSettingsForm.tsx",
+          "operation": "create",
+          "description": "Create Profile settings form for avatar/logo, display name, bio, slug, WhatsApp, Instagram, YouTube with save/update actions calling backend createProfile/updateProfile as appropriate. Use selected 'blob-storage' component ExternalBlob for avatar handling (upload bytes or fromURL). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductsManager.tsx",
+          "operation": "create",
+          "description": "Create products section listing products with edit/delete controls and a create button; wire to product create/update/remove functions (REQ-4) and reorder UI (REQ-5). Compose shadcn-ui components (Table/Card/Dialog/Button). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a reusable Login/Logout button using useInternetIdentity and react-query queryClient.clear on logout, following the selected 'authorization' component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire an /admin route that renders AdminPage and ensure it is reachable from within the UI (e.g., subtle link/button on storefront when appropriate or via direct route). Verify protected route behavior matches requirement (no admin content without login)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement product create/edit/delete UI with validation and image support (URL or upload).",
+      "acceptanceCriteria": [
+        "Admin can create a product and it appears on the public storefront immediately after saving",
+        "Admin can edit a product and changes persist after refresh",
+        "Admin can delete a product and it no longer appears on the storefront",
+        "Product form validates required fields and rejects invalid URLs",
+        "Image supports either (a) pasting an image URL or (b) uploading an image and saving it with the product"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/ProductFormDialog.tsx",
+          "operation": "create",
+          "description": "Create a dialog-driven Product form supporting create/edit with fields: name (required), url (required), image via (a) external URL using ExternalBlob.fromURL or (b) upload file bytes using ExternalBlob.fromBytes (selected 'blob-storage' component), optional price, optional tag. Include client-side validation for required fields and URL format. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductsManager.tsx",
+          "operation": "modify",
+          "description": "Integrate ProductFormDialog for create/edit actions; wire delete action to backend removeProduct; after mutations, invalidate/refetch storefront/admin queries so public storefront updates immediately. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useStorefront.ts",
+          "operation": "create",
+          "description": "Add react-query hooks for storefront and admin data loading using useActor: getStorefront(slug) for public view and getProfileBySlug(slug) for admin management, including loading/error states."
+        },
+        {
+          "path": "frontend/src/utils/validation.ts",
+          "operation": "create",
+          "description": "Add shared validation helpers (e.g., URL validation, required string checks, price parsing to bigint) used by admin forms."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add drag-and-drop ordering in Admin and persist the order for storefront display.",
+      "acceptanceCriteria": [
+        "Admin can reorder products via drag-and-drop in the products list",
+        "The new order persists after page refresh",
+        "Public storefront displays products in the persisted order"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Add a drag-and-drop library dependency (e.g., @dnd-kit/core + @dnd-kit/sortable) to support reordering UI in the Admin products list."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductsReorderList.tsx",
+          "operation": "create",
+          "description": "Create a drag-and-drop reorder list component for products and emit the ordered product IDs list on drop. Compose shadcn-ui components for list item presentation and handle keyboard accessibility where feasible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductsManager.tsx",
+          "operation": "modify",
+          "description": "Integrate ProductsReorderList into the products section; on reorder, call backend reorderProducts(slug, newOrder) and refetch relevant queries so storefront reflects persisted order."
+        },
+        {
+          "path": "frontend/src/pages/StorefrontPage.tsx",
+          "operation": "modify",
+          "description": "Ensure product list rendering respects the order provided by backend data (do not resort client-side), so persisted order is reflected."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Track click counts (profile + per-product) and display stats in Admin.",
+      "acceptanceCriteria": [
+        "Clicking a product button increments that product’s click count",
+        "Visiting the storefront increments total profile clicks (with a basic anti-spam guard such as per-session debounce)",
+        "Admin panel shows total profile clicks and per-product clicks"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StorefrontPage.tsx",
+          "operation": "modify",
+          "description": "Wire click tracking: on first storefront view per session (debounced via sessionStorage), call incrementProfileClick(slug); on product CTA click, call incrementProductClick(slug, productId) before/alongside opening the link. Ensure UI remains fast (fire-and-forget with error swallowing) and uses English messages if needed."
+        },
+        {
+          "path": "frontend/src/components/admin/StatsPanel.tsx",
+          "operation": "create",
+          "description": "Add an Admin stats panel that displays total profile clicks and per-product click counts using getProfileBySlug(slug) data. Compose shadcn-ui components (Card/Table/Badge). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminLayout.tsx",
+          "operation": "modify",
+          "description": "Wire StatsPanel into the Admin UI as a dedicated section/tab and ensure it refreshes after click increments via query invalidation or periodic refresh."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add WhatsApp/Instagram/YouTube actions and Share functionality on the storefront, with admin configuration.",
+      "acceptanceCriteria": [
+        "Profile settings allow configuring WhatsApp (phone number or wa.me link) and optional Instagram/YouTube URLs",
+        "Storefront renders these as prominent icon/buttons when configured",
+        "Share action uses the Web Share API when available and falls back to copying the storefront URL to clipboard with a visible confirmation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/ProfileSettingsForm.tsx",
+          "operation": "modify",
+          "description": "Add fields and persistence wiring for WhatsApp, Instagram, and YouTube URLs/handles (stored via createProfile/updateProfile). Validate URLs when provided and keep UI text in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/storefront/ExtraActions.tsx",
+          "operation": "create",
+          "description": "Create storefront extra actions component: WhatsApp contact, Instagram, YouTube buttons (only when configured) and a Share action using Web Share API with clipboard fallback and visible confirmation (toast/dialog). Compose shadcn-ui components for buttons and feedback UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/StorefrontPage.tsx",
+          "operation": "modify",
+          "description": "Render ExtraActions in the storefront using social config returned by getStorefront(slug); ensure actions are prominent and mobile-friendly."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Generate and display a client-side QR code for the storefront URL with a modal and download/copy support.",
+      "acceptanceCriteria": [
+        "A QR code is generated client-side for the canonical storefront URL",
+        "Users can open the QR code view and copy/download it (at minimum: right-click/save works, or provide a download button)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Add a QR code generation dependency (e.g., qrcode) for client-side QR creation."
+        },
+        {
+          "path": "frontend/src/components/storefront/QrCodeModal.tsx",
+          "operation": "create",
+          "description": "Create a QR Code modal component that generates a QR for the canonical storefront URL (window.location.origin + '/' + slug). Render as an <img> or <canvas> so right-click/save works, and add an explicit download button when feasible. Compose shadcn-ui Dialog/Button components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/storefront/ExtraActions.tsx",
+          "operation": "modify",
+          "description": "Add a 'QR Code' action/button that opens QrCodeModal."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement a premium dark+neon theme with optional light mode toggle and mobile-first, high-contrast CTAs.",
+      "acceptanceCriteria": [
+        "Default theme is dark with neon accents; typography and spacing feel premium/minimal",
+        "A light mode toggle is available (and persists locally)",
+        "Primary product CTAs are visually dominant and accessible (contrast + focus states)",
+        "Layout is fully responsive and optimized for mobile viewport first"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and CSS variables compatible with Tailwind + shadcn-ui tokens, setting a dark default theme with neon accent variables, plus light mode variables behind a .light (or data-theme) toggle. Keep typography/spacing minimalist and ensure accessible focus states."
+        },
+        {
+          "path": "frontend/src/components/theme/ThemeToggle.tsx",
+          "operation": "create",
+          "description": "Add a light/dark mode toggle component that persists selection locally (localStorage) and toggles a class on documentElement. Compose shadcn-ui Button/Switch as appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ThemeToggle into the app shell (available on storefront and admin), ensure default is dark mode, and apply background styling that complements the neon theme without adding new top-level routes."
+        },
+        {
+          "path": "frontend/src/components/storefront/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Adjust ProductCard composition and Tailwind classes to ensure primary CTAs are large, high-contrast, and keyboard-focusable with clear focus rings, optimized for mobile-first layout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add onboarding/empty states and owner-only seeded demo data actions to make the app feel ready-to-sell.",
+      "acceptanceCriteria": [
+        "If an owner has no profile/products, Admin shows clear empty-state prompts and a one-click option to create sample products",
+        "Public storefront shows a clean empty state when there are no products (without exposing admin controls)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/OwnerOnboardingCard.tsx",
+          "operation": "create",
+          "description": "Create an owner-only onboarding/empty-state card for Admin: prompts to create profile, add first product, and a one-click 'Create sample products' action implemented by calling addProduct multiple times with safe demo URLs. Compose shadcn-ui Card/Button components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Show OwnerOnboardingCard when the logged-in owner has no profile/products; keep public browsing unaffected. After seeding, refetch admin/storefront queries."
+        },
+        {
+          "path": "frontend/src/pages/StorefrontPage.tsx",
+          "operation": "modify",
+          "description": "Add a clean storefront empty state when there are no products (English text), without any admin controls; keep layout premium/minimal."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add generated theme images as static assets and use them as graceful fallbacks for missing avatar/product images.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the frontend (not served via backend)",
+        "If a user has not uploaded an avatar or product image, the UI falls back to the generated placeholders gracefully"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/storefront-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated background image asset at frontend/public/assets/generated/storefront-bg.dim_1920x1080.png so the storefront can reference it as a static file."
+        },
+        {
+          "path": "frontend/public/assets/generated/placeholder-avatar.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated placeholder avatar asset at frontend/public/assets/generated/placeholder-avatar.dim_512x512.png for use when a profile has no avatar."
+        },
+        {
+          "path": "frontend/public/assets/generated/placeholder-product.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated placeholder product image asset at frontend/public/assets/generated/placeholder-product.dim_800x800.png for use when a product has no image."
+        },
+        {
+          "path": "frontend/src/pages/StorefrontPage.tsx",
+          "operation": "modify",
+          "description": "Apply the static background image from frontend/public/assets/generated/storefront-bg.dim_1920x1080.png to the storefront layout (as a non-blocking decorative background) and ensure it works in both dark and light modes."
+        },
+        {
+          "path": "frontend/src/components/storefront/ProfileHeader.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/placeholder-avatar.dim_512x512.png as the fallback avatar when profile avatar is missing; when avatar exists, render it using ExternalBlob.getDirectURL() (selected 'blob-storage' component). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/storefront/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Use frontend/public/assets/generated/placeholder-product.dim_800x800.png as the fallback product image when product image is missing; when image exists, render it using ExternalBlob.getDirectURL() (selected 'blob-storage' component). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

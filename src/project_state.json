@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Aplicativo moderno e responsivo estilo “Link na Bio” para vendas de produtos Kiwify, com vitrine pública, painel/admin para gestão de produtos, organização por arrastar, estatísticas de cliques e integrações (WhatsApp/redes sociais/compartilhamento/QR code), com UI premium (dark/neon opcional e modo claro opcional).",
+  "architectural_notes": [
+    "Tecnologia alvo sugerida: React Native ou Flutter (a definir).",
+    "Backend/DB sugerido: Firebase ou Supabase (a definir).",
+    "App com vitrine pública e área/admin para gerenciamento; foco em alta conversão (cliques e vendas)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Abstract dark neon gradient background with subtle glow and grain (storefront-bg.dim_1920x1080.png)\n- Minimal premium placeholder avatar silhouette in neon outline on dark background (placeholder-avatar.dim_512x512.png)\n- Minimal premium placeholder product image with neon frame and subtle pattern (placeholder-product.dim_800x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-public-mobile-first-link-in-bio-storefront-page-that-displays-a-profile-header-avatar-logo-display-name-short-bio-and-a-list-of-product-buttons-that-open-the-product-link",
+      "title": "Create a public, mobile-first “Link in Bio” storefront page that displays a profile header (avatar/logo, display name, short bio) and a list of product buttons that open the product link.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-profile-slug-url-for-the-storefront-e-g-yuri-so-each-owner-can-share-a-short-link-to-their-storefront",
+      "title": "Implement a profile “slug” URL for the storefront (e.g., /yuri) so each owner can share a short link to their storefront.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-authenticated-admin-panel-where-the-owner-can-manage-profile-settings-avatar-logo-display-name-bio-slug-and-manage-products",
+      "title": "Add an authenticated Admin Panel where the owner can manage profile settings (avatar/logo, display name, bio, slug) and manage products.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-product-crud-with-the-following-fields-name-required-kiwify-product-link-required-url-image-either-upload-or-external-url-optional-price-and-an-optional-tag-label-e-g-best-seller-new-promotion",
+      "title": "Implement product CRUD with the following fields: name (required), Kiwify product link (required URL), image (either upload or external URL), optional price, and an optional tag label (e.g., “Best seller”, “New”, “Promotion”).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enable-drag-and-drop-ordering-of-products-in-the-admin-panel-and-persist-the-chosen-order-for-the-public-storefront",
+      "title": "Enable drag-and-drop ordering of products in the Admin Panel and persist the chosen order for the public storefront.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-track-and-display-simple-click-statistics-per-product-click-counts-and-total-profile-clicks",
+      "title": "Track and display simple click statistics: per-product click counts and total profile clicks.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-professional-extra-actions-on-the-storefront-whatsapp-contact-button-instagram-button-youtube-button-and-a-share-action-for-the-storefront-link",
+      "title": "Add professional “extra” actions on the storefront: WhatsApp contact button, Instagram button, YouTube button, and a Share action for the storefront link.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-display-a-qr-code-for-the-storefront-url-on-the-public-page-and-or-via-a-dedicated-qr-code-modal",
+      "title": "Generate and display a QR code for the storefront URL on the public page and/or via a dedicated “QR Code” modal.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-premium-minimalist-visual-system-with-a-dark-neon-theme-as-default-and-include-an-optional-light-mode-toggle-use-large-high-contrast-conversion-focused-buttons-and-a-simple-fast-ui",
+      "title": "Apply a premium, minimalist visual system with a dark + neon theme as default, and include an optional light mode toggle. Use large, high-contrast conversion-focused buttons and a simple, fast UI.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-sensible-onboarding-empty-states-and-seeded-demo-data-for-first-time-use-only-for-the-logged-in-owner-so-the-app-feels-ready-to-sell-immediately",
+      "title": "Provide sensible onboarding/empty states and seeded demo data for first-time use (only for the logged-in owner) so the app feels “ready to sell” immediately.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-if-custom-images-are-generated-for-the-theme-background-placeholder-avatar-placeholder-product-add-them-as-static-assets-under-frontend-public-assets-generated-and-render-them-in-the-ui",
+      "title": "If custom images are generated for the theme (background/placeholder avatar/placeholder product), add them as static assets under frontend/public/assets/generated and render them in the UI.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Página inicial pública (vitrine de links) com foto/logo, nome do perfil, bio curta e lista de produtos com botões chamativos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "CRUD de produtos (adicionar/editar/remover) com nome, link Kiwify, imagem (upload ou URL), preço opcional e tag (ex: Mais vendido/Novo/Promoção)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Organizar produtos via drag-and-drop (arrastar para reordenar)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Estatísticas simples: cliques por produto e total de cliques do perfil",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Integrações e ações: link automático para WhatsApp, botões Instagram/YouTube, compartilhar página e gerar QR Code da vitrine",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Página/rota com slug tipo domínio/usuario (ex: meusprodutos.com/yuri) para a vitrine",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Painel Admin para gerenciar produtos e dados do perfil",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "UI/tema premium minimalista (dark + neon; modo claro opcional), interface simples e focada em conversão",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement backend data models and persistence in a single Motoko actor for: profiles (by owner principal and by slug), products (with ordering), and click metrics (profile and per-product).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Add basic security/authorization rules: only the logged-in owner can modify their profile/products; public users can only read storefront data and trigger click increments.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Kiwify Link-in-Bio Product Showcase with Admin, Ordering, and Click Stats",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
